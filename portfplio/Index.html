@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jayalakshmi Chintamareddy | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .skill-progress {
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .project-card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-content {
+            flex-grow: 1;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold gradient-bg text-transparent bg-clip-text">Jayalakshmi</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="hover:text-purple-600 transition">About</a>
+                <a href="#education" class="hover:text-purple-600 transition">Education</a>
+                <a href="#skills" class="hover:text-purple-600 transition">Skills</a>
+                <a href="#projects" class="hover:text-purple-600 transition">Projects</a>
+                <a href="#certifications" class="hover:text-purple-600 transition">Certifications</a>
+                <a href="#contact" class="hover:text-purple-600 transition">Contact</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-600">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-4 px-4 shadow-lg">
+            <a href="#about" class="block py-2 hover:text-purple-600 transition">About</a>
+            <a href="#education" class="block py-2 hover:text-purple-600 transition">Education</a>
+            <a href="#skills" class="block py-2 hover:text-purple-600 transition">Skills</a>
+            <a href="#projects" class="block py-2 hover:text-purple-600 transition">Projects</a>
+            <a href="#certifications" class="block py-2 hover:text-purple-600 transition">Certifications</a>
+            <a href="#contact" class="block py-2 hover:text-purple-600 transition">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="gradient-bg text-white pt-24 pb-20">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Jayalakshmi Chintamareddy</h1>
+                <h2 class="text-2xl md:text-3xl font-light mb-6">Machine Learning & AI Enthusiast</h2>
+                <p class="mb-8 max-w-lg">Final-year B.Tech student passionate about solving real-world problems through data-driven solutions and smart applications.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projects" class="bg-white text-purple-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition">View Projects</a>
+                    <a href="#contact" class="border-2 border-white px-6 py-3 rounded-lg font-medium hover:bg-white hover:text-purple-700 transition">Contact Me</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative">
+                    <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-white shadow-xl">
+                        <img src="https://via.placeholder.com/400" alt="Profile" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-4 -right-4 bg-white text-purple-700 rounded-full w-16 h-16 flex items-center justify-center shadow-lg">
+                        <i class="fas fa-code text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 fade-in">About Me</h2>
+            <div class="max-w-3xl mx-auto text-lg leading-relaxed fade-in">
+                <p class="mb-4">
+                    I'm a final-year B.Tech student specializing in Machine Learning and AI, passionate about solving real-world problems through data-driven solutions. I'm currently developing a Student Marks Prediction System using machine learning, and have already completed projects like a Netflix clone using React and TypeScript.
+                </p>
+                <p>
+                    I enjoy combining AI with web development to create smart, user-friendly applications, and I'm eager to contribute to innovative, real-world projects in the tech industry.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 fade-in">Education</h2>
+            <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-md p-8 card-hover fade-in">
+                <div class="flex items-start">
+                    <div class="bg-purple-100 text-purple-700 rounded-full w-16 h-16 flex items-center justify-center mr-6 flex-shrink-0">
+                        <i class="fas fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-2">B.Tech - Computer Science Engineering</h3>
+                        <p class="text-purple-600 font-medium mb-1">Specialization: Artificial Intelligence & Machine Learning</p>
+                        <p class="text-gray-600 mb-2">P.P. Savani University</p>
+                        <div class="flex items-center mt-4">
+                            <span class="bg-gray-200 rounded-full px-3 py-1 text-sm font-medium mr-2">CGPA: 7.23</span>
+                            <span class="bg-gray-200 rounded-full px-3 py-1 text-sm font-medium">2020-2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 fade-in">Technical Skills</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Programming Languages -->
+                <div class="bg-gray-50 rounded-xl p-6 card-hover fade-in">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-code text-purple-600 mr-3"></i> Programming Languages
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <span class="w-3 h-3 rounded-full bg-purple-600 mr-3"></span>
+                            <span>Python (learning)</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-3 h-3 rounded-full bg-purple-600 mr-3"></span>
+                            <span>SQL</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-3 h-3 rounded-full bg-purple-600 mr-3"></span>
+                            <span>JavaScript</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-3 h-3 rounded-full bg-purple-600 mr-3"></span>
+                            <span>HTML</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-3 h-3 rounded-full bg-purple-600 mr-3"></span>
+                            <span>CSS</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Tools -->
+                <div class="bg-gray-50 rounded-xl p-6 card-hover fade-in">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-tools text-purple-600 mr-3"></i> Tools
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <span class="w-3 h-3 rounded-full bg-purple-600 mr-3"></span>
+                            <span>Git</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-3 h-3 rounded-full bg-purple-600 mr-3"></span>
+                            <span>GitHub</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-3 h-3 rounded-full bg-purple-600 mr-3"></span>
+                            <span>VS Code</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-3 h-3 rounded-full bg-purple-600 mr-3"></span>
+                            <span>Google Colab</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-3 h-3 rounded-full bg-purple-600 mr-3"></span>
+                            <span>MySQL Workbench</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Frameworks -->
+                <div class="bg-gray-50 rounded-xl p-6 card-hover fade-in">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-layer-group text-purple-600 mr-3"></i> Frameworks
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <span class="w-3 h-3 rounded-full bg-purple-600 mr-3"></span>
+                            <span>React</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-3 h-3 rounded-full bg-purple-600 mr-3"></span>
+                            <span>Tailwind CSS</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-3 h-3 rounded-full bg-purple-600 mr-3"></span>
+                            <span>Flask</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Languages -->
+            <div class="mt-12 max-w-3xl mx-auto bg-gray-50 rounded-xl p-6 card-hover fade-in">
+                <h3 class="text-xl font-bold mb-4 flex items-center">
+                    <i class="fas fa-language text-purple-600 mr-3"></i> Languages
+                </h3>
+                <div class="flex flex-wrap gap-4">
+                    <span class="bg-white rounded-full px-4 py-2 shadow-sm">English</span>
+                    <span class="bg-white rounded-full px-4 py-2 shadow-sm">Telugu</span>
+                    <span class="bg-white rounded-full px-4 py-2 shadow-sm">Hindi</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 fade-in">Projects</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden project-card card-hover fade-in">
+                    <div class="h-48 gradient-bg"></div>
+                    <div class="p-6 project-content">
+                        <h3 class="text-xl font-bold mb-2">Student Marks Prediction</h3>
+                        <p class="text-gray-600 mb-4">Built a regression model using Python and scikit-learn to predict student marks. Currently integrating with Flask backend.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-purple-100 text-purple-700 rounded-full px-3 py-1 text-sm">Python</span>
+                            <span class="bg-purple-100 text-purple-700 rounded-full px-3 py-1 text-sm">scikit-learn</span>
+                            <span class="bg-purple-100 text-purple-700 rounded-full px-3 py-1 text-sm">React</span>
+                            <span class="bg-purple-100 text-purple-700 rounded-full px-3 py-1 text-sm">Tailwind CSS</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden project-card card-hover fade-in">
+                    <div class="h-48 gradient-bg"></div>
+                    <div class="p-6 project-content">
+                        <h3 class="text-xl font-bold mb-2">Netflix Clone</h3>
+                        <p class="text-gray-600 mb-4">Built a Netflix-like interface with React, TMDB API, and MongoDB for dynamic movie listings and user authentication.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-purple-100 text-purple-700 rounded-full px-3 py-1 text-sm">React</span>
+                            <span class="bg-purple-100 text-purple-700 rounded-full px-3 py-1 text-sm">TMDB API</span>
+                            <span class="bg-purple-100 text-purple-700 rounded-full px-3 py-1 text-sm">MongoDB</span>
+                            <span class="bg-purple-100 text-purple-700 rounded-full px-3 py-1 text-sm">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden project-card card-hover fade-in">
+                    <div class="h-48 gradient-bg"></div>
+                    <div class="p-6 project-content">
+                        <h3 class="text-xl font-bold mb-2">MedicareHub System</h3>
+                        <p class="text-gray-600 mb-4">Python GUI application using Tkinter for hospital and doctor management with secure access and multiple modules.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-purple-100 text-purple-700 rounded-full px-3 py-1 text-sm">Python</span>
+                            <span class="bg-purple-100 text-purple-700 rounded-full px-3 py-1 text-sm">Tkinter</span>
+                            <span class="bg-purple-100 text-purple-700 rounded-full px-3 py-1 text-sm">MySQL</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden project-card card-hover fade-in">
+                    <div class="h-48 gradient-bg"></div>
+                    <div class="p-6 project-content">
+                        <h3 class="text-xl font-bold mb-2">CoffeeShop Ordering System</h3>
+                        <p class="text-gray-600 mb-4">Responsive web app for coffee ordering with menu selection, cart, billing, and Firebase integration for real-time management.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-purple-100 text-purple-700 rounded-full px-3 py-1 text-sm">React</span>
+                            <span class="bg-purple-100 text-purple-700 rounded-full px-3 py-1 text-sm">Firebase</span>
+                            <span class="bg-purple-100 text-purple-700 rounded-full px-3 py-1 text-sm">JavaScript</span>
+                            <span class="bg-purple-100 text-purple-700 rounded-full px-3 py-1 text-sm">Tailwind CSS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 fade-in">Certifications</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Certification 1 -->
+                <div class="bg-gray-50 rounded-xl p-6 text-center card-hover fade-in">
+                    <div class="bg-purple-100 text-purple-700 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-award text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-2">AWS Academy Graduate</h3>
+                    <p class="text-sm text-gray-600">AWS Academy Cloud Foundations Certification</p>
+                </div>
+                
+                <!-- Certification 2 -->
+                <div class="bg-gray-50 rounded-xl p-6 text-center card-hover fade-in">
+                    <div class="bg-purple-100 text-purple-700 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-award text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-2">Coursera</h3>
+                    <p class="text-sm text-gray-600">Introduction to Computer Vision</p>
+                </div>
+                
+                <!-- Certification 3 -->
+                <div class="bg-gray-50 rounded-xl p-6 text-center card-hover fade-in">
+                    <div class="bg-purple-100 text-purple-700 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-award text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-2">Coursera</h3>
+                    <p class="text-sm text-gray-600">Programming for Everybody (Python)</p>
+                </div>
+                
+                <!-- Certification 4 -->
+                <div class="bg-gray-50 rounded-xl p-6 text-center card-hover fade-in">
+                    <div class="bg-purple-100 text-purple-700 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-award text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-2">NPTEL</h3>
+                    <p class="text-sm text-gray-600">Machine Learning for Engineering and Science Applications</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 gradient-bg text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 fade-in">Get In Touch</h2>
+            
+            <div class="max-w-3xl mx-auto bg-white/10 backdrop-blur-sm rounded-xl p-8 shadow-lg fade-in">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold mb-6">Contact Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-xl mr-4"></i>
+                                <a href="mailto:alekhyachintamareddy@gmail.com" class="hover:underline">alekhyachintamareddy@gmail.com</a>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone text-xl mr-4"></i>
+                                <a href="tel:+917981653660" class="hover:underline">+91 7981 653 660</a>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-xl mr-4"></i>
+                                <span>Andhra Pradesh, India</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-bold mb-4">Connect with me</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="bg-white/20 rounded-full w-10 h-10 flex items-center justify-center hover:bg-white/30 transition">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="bg-white/20 rounded-full w-10 h-10 flex items-center justify-center hover:bg-white/30 transition">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="#" class="bg-white/20 rounded-full w-10 h-10 flex items-center justify-center hover:bg-white/30 transition">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold mb-6">Send a Message</h3>
+                        <form id="contact-form">
+                            <div class="mb-4">
+                                <input type="text" placeholder="Your Name" class="w-full px-4 py-3 rounded-lg bg-white/20 placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white">
+                            </div>
+                            <div class="mb-4">
+                                <input type="email" placeholder="Your Email" class="w-full px-4 py-3 rounded-lg bg-white/20 placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white">
+                            </div>
+                            <div class="mb-4">
+                                <textarea placeholder="Your Message" rows="4" class="w-full px-4 py-3 rounded-lg bg-white/20 placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white"></textarea>
+                            </div>
+                            <button type="submit" class="bg-white text-purple-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition w-full">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2023 Jayalakshmi Chintamareddy. All rights reserved.</p>
+            <p class="mt-2 text-gray-400">Designed with <i class="fas fa-heart text-red-500"></i> for a fresher in tech</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-purple-600 text-white rounded-full w-12 h-12 flex items-center justify-center shadow-lg hover:bg-purple-700 transition opacity-0 invisible">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.add('opacity-0', 'invisible');
+                backToTopButton.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Form submission
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Here you would normally send the form data to a server
+            alert('Thank you for your message! I will get back to you soon.');
+            contactForm.reset();
+        });
+        
+        // Fade in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        fadeInOnScroll(); // Check on load
+    </script>
+</body>
+</html>
